@@ -18,6 +18,7 @@ interface TrackState {
   setRequiredHours: (hours: number) => void;
   setStartDate: (date: string) => void;
   addLog: (log: Omit<LogEntry, 'id'>) => void;
+  addLogs: (logs: Omit<LogEntry, 'id'>[]) => void;
   updateLog: (id: string, log: Partial<LogEntry>) => void;
   deleteLog: (id: string) => void;
   
@@ -37,9 +38,24 @@ export const useTrackStore = create<TrackState>()(
       
       setStartDate: (date) => set({ startDate: date }),
 
-      addLog: (log) => set((state) => ({
-        logs: [...state.logs, { ...log, id: Math.random().toString(36).substring(7) }]
-      })),
+      addLog: (log) => set((state) => {
+        const filteredLogs = state.logs.filter((l) => l.date !== log.date);
+        return {
+          logs: [...filteredLogs, { ...log, id: Math.random().toString(36).substring(7) }]
+        };
+      }),
+
+      addLogs: (newLogs) => set((state) => {
+        const newDates = new Set(newLogs.map(l => l.date));
+        const filteredLogs = state.logs.filter((l) => !newDates.has(l.date));
+        const logsWithIds = newLogs.map((l) => ({
+          ...l,
+          id: Math.random().toString(36).substring(7)
+        }));
+        return {
+          logs: [...filteredLogs, ...logsWithIds]
+        };
+      }),
 
       updateLog: (id, updatedLog) => set((state) => ({
         logs: state.logs.map((log) => log.id === id ? { ...log, ...updatedLog } : log)
