@@ -62,13 +62,13 @@ export default function SettingsScreen() {
         </TouchableOpacity>
       </View>
 
-      <View style={styles.section}>
+      <View style={[styles.section, { backgroundColor: '#111' }]}>
         <Text style={[styles.sectionTitle, { color: colors.text }]}>Data Management</Text>
-        <Text style={[styles.description, { color: '#888' }]}>
+        <Text style={[styles.description, { color: '#666' }]}>
           Current Logs: {logs.length} entries
         </Text>
         <TouchableOpacity 
-          style={[styles.dangerButton, { borderColor: '#ff4444', borderWidth: 1 }]}
+          style={styles.dangerButton}
           onPress={() => Alert.alert('Information', 'To delete all logs, please uninstall the app or clear storage in settings.')}
         >
           <Trash2 color="#ff4444" size={20} />
@@ -85,33 +85,39 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   section: {
-    marginBottom: 30,
-    backgroundColor: '#1a1a1a',
-    padding: 20,
-    borderRadius: 15,
+    marginBottom: 25,
+    padding: 25,
+    borderRadius: 25,
+    borderWidth: 1,
+    borderColor: '#222',
   },
   sectionTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 18,
+    fontWeight: '800',
     marginBottom: 20,
+    letterSpacing: -0.5,
   },
   inputGroup: {
     marginBottom: 20,
   },
   label: {
-    fontSize: 14,
+    fontSize: 12,
+    fontWeight: '600',
     marginBottom: 8,
-    opacity: 0.8,
+    color: '#888',
+    textTransform: 'uppercase',
   },
   input: {
+    backgroundColor: '#000',
     borderWidth: 1,
-    padding: 12,
-    borderRadius: 8,
+    padding: 15,
+    borderRadius: 12,
     fontSize: 16,
   },
   dateRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 12,
   },
   saveButton: {
     backgroundColor: '#2f95dc',
@@ -119,7 +125,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 15,
     marginTop: 10,
   },
   saveButtonText: {
@@ -130,14 +136,17 @@ const styles = StyleSheet.create({
   },
   description: {
     fontSize: 14,
-    marginBottom: 15,
+    marginBottom: 20,
   },
   dangerButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     padding: 15,
-    borderRadius: 10,
+    borderRadius: 15,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 68, 68, 0.3)',
+    backgroundColor: 'rgba(255, 68, 68, 0.05)',
   },
   dangerButtonText: {
     color: '#ff4444',
